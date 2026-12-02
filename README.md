@@ -77,4 +77,23 @@ Move the generated file back into this repository and recreate the symlink after
 
 6. Run `exec zsh` and confirm that the prompt still renders.
 
+## Claude Code
+
+### Registering the clean filter for .claude/settings.json
+
+Claude Code writes `.claude/settings.json` in its own key order each time it saves a setting.
+`.gitattributes` assigns the clean filter `sortjson` to the file, so Git compares and stages it with sorted keys.
+
+Git reads the filter command from the local configuration of each clone. Register it once after cloning:
+
+```
+git config filter.sortjson.clean "python3 -c 'import json,sys; print(json.dumps(json.load(sys.stdin),indent=2,sort_keys=True))'"
+```
+
+In a clone without this configuration, Git skips the filter and `git diff` lists every reordered line.
+The pre-commit hook `pretty-format-json` still sorts the keys at commit time.
+
+After Claude Code saves a setting, `git status` can list `.claude/settings.json` as modified while `git diff` shows nothing.
+`git add .claude/settings.json` clears the entry.
+
 Sashimi Tampopo!!
