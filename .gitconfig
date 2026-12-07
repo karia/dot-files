@@ -16,6 +16,8 @@
 	helper = !gh auth git-credential
 [commit]
 	gpgsign = false
+[url "https://github.com/"]
+	insteadOf = git@github.com:
 
 # Override for work projects
 [includeIf "gitdir:~/ghq/github.com/kkhs/**/"]
