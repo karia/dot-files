@@ -21,7 +21,7 @@ directory = ".claude/worktrees"
 
 [ui]
 agent_panel_sort = "spaces"
-# herdr-automatic-rename: 新規タブの名前入力を手リネーム扱いにしない
+# herdr-auto-title: 新規タブの名前入力を手リネーム扱いにしない
 prompt_new_tab_name = false
 
 tab_bar_right = [
