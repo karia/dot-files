@@ -1,5 +1,6 @@
 [tools]
 agent-browser = "latest"
+"aqua:herdrdev/herdr-core" = "latest"
 "aqua:k1LoW/mo" = "latest"
 aws-cli = { version = "latest", symlink_bins = "true" }
 bitwarden = "latest"
